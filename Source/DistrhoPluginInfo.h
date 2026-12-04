@@ -66,7 +66,7 @@
  * without pulling in DistrhoPlugin.hpp — same placement Hex/Tank/Outflank use.
  *
  * NOTE: this is the REAL, shipped parameter set (verified by reading
- * Source/_juce_reference/PluginProcessor.cpp::createParameterLayout()
+ * pre-DPF PluginProcessor.cpp::createParameterLayout()
  * directly) -- NOT the fictional bass_enabled/drive/cutoff/blend/
  * transient_enabled/bp_* parameters the pre-migration CLAUDE.md described.
  * There is no bypass parameter of any kind.
@@ -89,7 +89,7 @@ enum HavocParameters {
 };
 
 /* Ranges/defaults carried over verbatim from the JUCE-era
-   Source/_juce_reference/PluginProcessor.cpp::createParameterLayout(). */
+   pre-DPF PluginProcessor.cpp::createParameterLayout(). */
 #define HAVOC_PARAM_ATK_GAIN_MIN      -12.0f
 #define HAVOC_PARAM_ATK_GAIN_MAX      12.0f
 #define HAVOC_PARAM_ATK_GAIN_DEFAULT  0.0f

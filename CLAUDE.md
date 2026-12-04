@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Spellbound Havoc is a DPF audio **effect** plugin (VST3 / CLAP / LV2) combining a dual-envelope (fast/sustain) transient designer with independent sub-harmonic and upper-harmonic generation per phase, targeting kick drum processing and general low-frequency transient shaping. It is an effect -- audio is modified in-place, not analyzed. There is no bypass parameter and no bandpass/dynamic-EQ mode -- an earlier version of this document described a "BassEnhancer" stage and bypass/bandpass controls that were never actually implemented; ignore any reference to those elsewhere, they do not exist in this codebase.
 
-**Current state: migrated off JUCE onto DPF.** `Source/DSP/TransientShaperCore.h/.cpp` is a framework-free port of the original JUCE-dependent `TransientShaper` (replacing `juce::dsp::IIR::Filter`/`juce::AudioBuffer`/`juce::Decibels` with a hand-rolled RBJ biquad and raw channel pointers), unit-tested via CTest and verified against the JUCE original via a golden-vector capture. `Source/HavocPluginAdapter.{h,cpp}` wires all 13 host parameters and replicates the JUCE-era processBlock()'s dry/wet mix, output gain, and peak metering. `Source/HavocUI.{h,cpp}` has the editor (12 labelled rotary knobs across titled Attack/Sustain/Global groups, plus a rightmost master strip with IN/OUT VU meters and the Output Gain fader; geometry in the framework-free `Source/HavocLayout.h`) plus a **new** factory-presets panel (Havoc never had one in JUCE) backed by `Source/FactoryPresets.h`'s 3 presets and `AudioPlugins/Common`'s `PresetBrowser`/`PresetSelector`/`Button`. The JUCE-era `PluginProcessor`/`PluginEditor`/original `TransientShaper` are preserved unchanged under `Source/_juce_reference/` as the porting reference. Rebranded from the legacy `YvanJanet`/`com.yvanjanet.havoc` identity to `Spellbound`/`com.spellbound.havoc`, matching every other migrated plugin. See `docs/superpowers/plans/2026-09-06-maxdps-dpf-migration.md` for the full task-by-task migration record.
+**Current state: migrated off JUCE onto DPF.** `Source/DSP/TransientShaperCore.h/.cpp` is a framework-free port of the original JUCE-dependent `TransientShaper` (replacing `juce::dsp::IIR::Filter`/`juce::AudioBuffer`/`juce::Decibels` with a hand-rolled RBJ biquad and raw channel pointers), unit-tested via CTest and verified against the JUCE original via a golden-vector capture. `Source/HavocPluginAdapter.{h,cpp}` wires all 13 host parameters and replicates the JUCE-era processBlock()'s dry/wet mix, output gain, and peak metering. `Source/HavocUI.{h,cpp}` has the editor (12 labelled rotary knobs across titled Attack/Sustain/Global groups, plus a rightmost master strip with IN/OUT VU meters and the Output Gain fader; geometry in the framework-free `Source/HavocLayout.h`) plus a **new** factory-presets panel (Havoc never had one in JUCE) backed by `Source/FactoryPresets.h`'s 3 presets and `AudioPlugins/Common`'s `PresetBrowser`/`PresetSelector`/`Button`. The JUCE-era sources have been removed (see "JUCE-era sources" below). Rebranded from the legacy `YvanJanet`/`com.yvanjanet.havoc` identity to `Spellbound`/`com.spellbound.havoc`, matching every other migrated plugin. See `docs/superpowers/plans/2026-09-06-maxdps-dpf-migration.md` for the full task-by-task migration record.
 
 ## Build Commands
 
@@ -89,7 +89,6 @@ Source/
   FactoryPresets.h           -- 3 hand-authored factory presets
   DSP/
     TransientShaperCore.h/.cpp -- framework-free dual-envelope transient designer (unit-tested)
-  _juce_reference/            -- pre-migration JUCE code, preserved as the porting reference
 ```
 
 ### Signal flow
@@ -141,3 +140,8 @@ No bypass parameter exists (there never was one, even pre-migration).
 ## Rebrand note (Bastos -> Havoc)
 
 Renamed from Bastos 2026-10-28. Plugin identity changed: URI `https://spellbound.audio/plugins/havoc`, CLAP id `com.spellbound.havoc`, VST3 unique id `Hvoc` (was `Bsts`). Old sessions will not find the plugin. `scripts/install.sh` removes legacy `Bastos.*` bundles and migrates `~/.config/Bastos` to `~/.config/Havoc`. Dated docs under `docs/superpowers/` keep the old name as history.
+
+## JUCE-era sources
+
+The pre-DPF JUCE sources (formerly `Source/_juce_reference/`) were removed from the tree. Comments that say "pre-DPF `<file>`" refer to them. They were last present at commit `650064d`:
+`git show 650064d:Source/_juce_reference/<file>`
