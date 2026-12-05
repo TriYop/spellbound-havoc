@@ -50,7 +50,7 @@ private:
     float x1_ = 0.f, x2_ = 0.f, y1_ = 0.f, y2_ = 0.f;
 };
 
-// JUCE-free port of Source/_juce_reference/DSP/TransientShaper.h -- see that
+// JUCE-free port of pre-DPF DSP/TransientShaper.h -- see that
 // file's header comment for the full algorithm description (dual envelope
 // follower, sub/upper harmonic generation per attack/sustain phase). This
 // class is byte-for-byte the same algorithm; only the framework touch points
